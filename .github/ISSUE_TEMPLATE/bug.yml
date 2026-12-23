@@ -1,0 +1,26 @@
+name: Something is wrong
+description: It breaks, shows the wrong thing or does nothing
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: A screenshot says a lot. Drag it in here.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Quartermaster version
+      description: It is in the addon list on the character screen
+  - type: input
+    id: who
+    attributes:
+      label: Class, and where you were
+      placeholder: Paladin, in a dungeon
+  - type: textarea
+    id: error
+    attributes:
+      label: Error text, if the game showed one
+      render: text
