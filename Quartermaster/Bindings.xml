@@ -1,0 +1,6 @@
+<Bindings>
+    <!-- Esc > Options > Keybindings > AddOns > Quartermaster -->
+    <Binding name="QUARTERMASTER_TOGGLE" category="ADDONS">
+        Quartermaster_Toggle()
+    </Binding>
+</Bindings>

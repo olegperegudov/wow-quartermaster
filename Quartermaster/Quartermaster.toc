@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: Quartermaster
+## Notes: Keep a stock of consumables: open the auction house and Auctionator already holds a list of what is short, with the count to buy.
+## Author: Oleg
+## Version: 0.3.4
+## SavedVariablesPerCharacter: QuartermasterDB
+## OptionalDeps: Auctionator
+## X-Website: https://github.com/olegperegudov/wow-quartermaster
+## X-Curse-Project-ID: 1895082
+## IconTexture: Interface\Icons\INV_Misc_Bag_10
+
+Stock.lua
+Panel.lua
