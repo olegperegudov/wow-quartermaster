@@ -19,7 +19,7 @@
 
 1. **Unzip** it into `World of Warcraft/_forever_/Interface/AddOns/`. You should end up with `AddOns/Quartermaster/Quartermaster.toc`.
 2. **Restart the game**, or type `/reload` if you are updating.
-3. **Type `/qm` and drop an item from your bags on the window.**
+3. Type `/qm` and drop an item from your bags on the window.
 
 Or hand it to your AI agent: *"Install the WoW addon github.com/olegperegudov/wow-quartermaster"*. Updating is the same request again. Every version is on the [releases page](https://github.com/olegperegudov/wow-quartermaster/releases).
 
