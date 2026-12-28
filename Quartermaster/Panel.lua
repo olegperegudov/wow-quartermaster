@@ -351,6 +351,7 @@ local function Build()
     panel:SetMovable(true)
     panel:EnableMouse(true)
     panel:RegisterForDrag("LeftButton")
+    panel:SetScript("OnShow", function() Render() end) -- hidden by another addon it missed the bag updates
     panel:SetScript("OnDragStart", panel.StartMoving)
     Catch(panel)
     panel:SetScript("OnDragStop", function(self)
