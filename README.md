@@ -33,7 +33,7 @@ Red is short, green is stocked. The gold number is how many to buy. Type the num
 
 ## Small when you are busy
 
-Fold the window into a slim column: icons and counts, the emptiest on top.
+Fold the window into a slim column: icons and counts, the emptiest on top. Tick **Hide stocked when folded** and only what is short stays in it.
 
 ![The folded window](docs/screenshots/folded.jpg)
 
