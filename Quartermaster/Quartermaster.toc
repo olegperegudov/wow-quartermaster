@@ -2,7 +2,7 @@
 ## Title: Quartermaster
 ## Notes: Keep a stock of consumables: open the auction house and Auctionator already holds a list of what is short, with the count to buy.
 ## Author: Oleg
-## Version: 0.3.4
+## Version: 0.4.0
 ## SavedVariablesPerCharacter: QuartermasterDB
 ## OptionalDeps: Auctionator
 ## X-Website: https://github.com/olegperegudov/wow-quartermaster

@@ -292,6 +292,8 @@ Render = function()
             if Full(a) ~= Full(b) then return Full(a) < Full(b) end
             return at[a] < at[b]
         end)
+        -- stocked rows sank to the bottom: cut them off (player report 28.12.2026: "only the yellow and the red")
+        while db.hideStocked and list[1] and list[#list].buy == 0 do list[#list] = nil end
     end
     local y = 0
     for i, v in ipairs(list) do
@@ -321,16 +323,22 @@ Render = function()
     panel.bank:ClearAllPoints()
     panel.bank:SetPoint("TOPRIGHT", -90, TOP - 6 - h)
     panel.bank:SetChecked(db.bank and true or false)
+    panel.hide:ClearAllPoints()
+    panel.hide:SetPoint("TOPLEFT", 10, TOP - 30 - h)
+    panel.hide:SetChecked(db.hideStocked and true or false)
     local toBuy = 0
     for _, v in ipairs(list) do toBuy = toBuy + v.buy end
     panel.toBuy:SetText(toBuy > 0 and (toBuy .. " to buy") or "")
     for _, part in ipairs(panel.full) do part:SetShown(not mini) end
+    local none = mini and #list == 0 and #db.items > 0 -- every row hidden: say so, not an empty box
+    panel.foot:SetShown(not mini or none)
+    panel.scroll:SetShown(not none)
     panel:SetWidth(mini and MINI_CW + 46 or W)
     panel.scroll:SetWidth(mini and MINI_CW or CW)
     panel.scroll.content:SetWidth(mini and MINI_CW or CW)
     if panel.TitleText then panel.TitleText:SetText(mini and "QM" or "Quartermaster") end
     panel.fold.icon:SetTexture(mini and UNFOLD or FOLD)
-    panel:SetHeight(-TOP + h + (mini and 12 or 44))
+    panel:SetHeight(-TOP + h + (none and 32 or mini and 12 or 68))
 end
 NS.Render = Render
 
@@ -405,6 +413,12 @@ local function Build()
     local bankText = Font(panel, "GameFontHighlightSmall")
     bankText:SetPoint("LEFT", panel.bank, "RIGHT", 2, 0)
     bankText:SetText("Count bank")
+    panel.hide = CreateFrame("CheckButton", "QuartermasterHideStocked", panel, "UICheckButtonTemplate")
+    panel.hide:SetSize(22, 22)
+    panel.hide:SetScript("OnClick", function(self) db.hideStocked = self:GetChecked() and true or nil; Render() end)
+    local hideText = Font(panel, "GameFontHighlightSmall")
+    hideText:SetPoint("LEFT", panel.hide, "RIGHT", 2, 0)
+    hideText:SetText("Hide stocked when folded")
     panel.balance = CreateFrame("Button", "QuartermasterBalance", panel, "UIPanelButtonTemplate")
     panel.balance:SetText("Balance")
     panel.balance:SetSize(72, 22)
@@ -416,7 +430,7 @@ local function Build()
         GameTooltip:Show()
     end)
     panel.balance:SetScript("OnLeave", function() GameTooltip:Hide() end)
-    panel.full = { panel.foot, panel.bank, bankText, panel.balance, panel.toBuy } -- folded, the footer goes
+    panel.full = { panel.bank, bankText, panel.hide, hideText, panel.balance, panel.toBuy } -- folded, the footer goes
 end
 
 NS.Show = function(on)
